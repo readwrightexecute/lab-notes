@@ -8,6 +8,7 @@ and small snippets. Organized by kind, then by topic.
 | [`papers/`](papers/) | Write-ups of experiments: setup, results, data and the scripts to reproduce them |
 | [`guides/`](guides/) | Step-by-step how-tos |
 | [`snippets/`](snippets/) | Short, self-contained commands and code |
+| [`games/`](games/) | Playable games, with notes on how they were made |
 
 Each entry is a folder named for its subject, with a `README.md` and anything it needs beside it.
 
@@ -17,6 +18,11 @@ Each entry is a folder named for its subject, with a `README.md` and anything it
 
 - **llm-inference**
   - [Single-GPU inference of a 35B-A3B hybrid MoE: Strata, Basalt and llama.cpp on identical weights](papers/llm-inference/qwen4-engine-comparison/) (2026-12)
+
+### Games
+
+- **llm-generated**
+  - [Falling Blocks: a browser puzzle game written by Qwen4-35B-A3B via Hermes](games/llm-generated/falling-blocks/) (2026-12)
 
 ## License
 
