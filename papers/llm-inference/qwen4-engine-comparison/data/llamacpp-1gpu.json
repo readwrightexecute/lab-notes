@@ -1,0 +1,225 @@
+{
+ "id": "2026-12-07-bakeoff-llamacpp-1gpu",
+ "label": "llama.cpp v1.1.1, no drafting, 1 GPU, 262K, --fit",
+ "date": "2026-12-07",
+ "runs_per_test": 5,
+ "meta": {
+  "engine": "llama.cpp-v1.1.1",
+  "gpus": "1",
+  "spec": "off"
+ },
+ "tests": [
+  {
+   "name": "pp512/tg128 prose",
+   "prompt_tokens": 754,
+   "gen_tokens": 128,
+   "cached": 13,
+   "ttft_s": 1.893,
+   "pp_tps": 399.5,
+   "tg_tps": 37.6,
+   "tg_min": 36.65,
+   "tg_max": 38.25,
+   "runs": [
+    {
+     "prompt_tokens": 754,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 2.0605,
+     "pp_tps": 365.9,
+     "tg_tps": 36.74
+    },
+    {
+     "prompt_tokens": 750,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 2.1303,
+     "pp_tps": 352.1,
+     "tg_tps": 37.93
+    },
+    {
+     "prompt_tokens": 755,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.8663,
+     "pp_tps": 404.5,
+     "tg_tps": 38.25
+    },
+    {
+     "prompt_tokens": 754,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.8363,
+     "pp_tps": 410.6,
+     "tg_tps": 36.65
+    },
+    {
+     "prompt_tokens": 756,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.8926,
+     "pp_tps": 399.5,
+     "tg_tps": 37.59
+    }
+   ]
+  },
+  {
+   "name": "pp512/tg128 code",
+   "prompt_tokens": 758,
+   "gen_tokens": 128,
+   "cached": 13,
+   "ttft_s": 1.946,
+   "pp_tps": 390.1,
+   "tg_tps": 37.7,
+   "tg_min": 37.29,
+   "tg_max": 38.6,
+   "runs": [
+    {
+     "prompt_tokens": 758,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 2.0221,
+     "pp_tps": 374.9,
+     "tg_tps": 37.29
+    },
+    {
+     "prompt_tokens": 759,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.9459,
+     "pp_tps": 390.1,
+     "tg_tps": 37.67
+    },
+    {
+     "prompt_tokens": 758,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.9859,
+     "pp_tps": 381.7,
+     "tg_tps": 37.7
+    },
+    {
+     "prompt_tokens": 760,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.8976,
+     "pp_tps": 400.5,
+     "tg_tps": 38.52
+    },
+    {
+     "prompt_tokens": 760,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 1.9132,
+     "pp_tps": 397.2,
+     "tg_tps": 38.6
+    }
+   ]
+  },
+  {
+   "name": "pp512/tg512 prose",
+   "prompt_tokens": 756,
+   "gen_tokens": 512,
+   "cached": 13,
+   "ttft_s": 1.898,
+   "pp_tps": 397.3,
+   "tg_tps": 37.5,
+   "tg_min": 35.2,
+   "tg_max": 37.84,
+   "runs": [
+    {
+     "prompt_tokens": 756,
+     "gen_tokens": 512,
+     "cached": 13,
+     "ttft_s": 1.8734,
+     "pp_tps": 403.5,
+     "tg_tps": 37.35
+    },
+    {
+     "prompt_tokens": 754,
+     "gen_tokens": 512,
+     "cached": 13,
+     "ttft_s": 1.8667,
+     "pp_tps": 403.9,
+     "tg_tps": 37.53
+    },
+    {
+     "prompt_tokens": 753,
+     "gen_tokens": 512,
+     "cached": 13,
+     "ttft_s": 1.9051,
+     "pp_tps": 395.3,
+     "tg_tps": 37.52
+    },
+    {
+     "prompt_tokens": 754,
+     "gen_tokens": 512,
+     "cached": 13,
+     "ttft_s": 1.8976,
+     "pp_tps": 397.3,
+     "tg_tps": 37.84
+    },
+    {
+     "prompt_tokens": 753,
+     "gen_tokens": 512,
+     "cached": 13,
+     "ttft_s": 1.9057,
+     "pp_tps": 395.1,
+     "tg_tps": 35.2
+    }
+   ]
+  },
+  {
+   "name": "pp4096/tg128 prose",
+   "prompt_tokens": 5642,
+   "gen_tokens": 128,
+   "cached": 13,
+   "ttft_s": 10.129,
+   "pp_tps": 557.4,
+   "tg_tps": 36.6,
+   "tg_min": 35.85,
+   "tg_max": 37.1,
+   "runs": [
+    {
+     "prompt_tokens": 5642,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 10.1915,
+     "pp_tps": 553.6,
+     "tg_tps": 35.85
+    },
+    {
+     "prompt_tokens": 5642,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 10.1152,
+     "pp_tps": 557.8,
+     "tg_tps": 36.3
+    },
+    {
+     "prompt_tokens": 5646,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 10.1291,
+     "pp_tps": 557.4,
+     "tg_tps": 37.1
+    },
+    {
+     "prompt_tokens": 5646,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 10.3127,
+     "pp_tps": 547.5,
+     "tg_tps": 36.61
+    },
+    {
+     "prompt_tokens": 5644,
+     "gen_tokens": 128,
+     "cached": 13,
+     "ttft_s": 10.0743,
+     "pp_tps": 560.2,
+     "tg_tps": 36.61
+    }
+   ]
+  }
+ ]
+}

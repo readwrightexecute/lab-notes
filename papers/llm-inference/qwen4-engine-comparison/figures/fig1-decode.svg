@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="700" height="360" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" font-weight="600" fill="#191919">Decode throughput: ~750-token prompt, 128 tokens, prose</text>
+<rect x="20" y="34" width="10" height="10" rx="2" fill="#257de0"/><text x="35" y="43" font-size="12" fill="#666666">MTP drafting</text>
+<rect x="150" y="34" width="10" height="10" rx="2" fill="#f47230"/><text x="165" y="43" font-size="12" fill="#666666">No MTP drafting</text>
+<line x1="175.0" x2="175.0" y1="52" y2="316" stroke="#bdbdbd"/><text x="175.0" y="334" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="226.7" x2="226.7" y1="52" y2="316" stroke="#e7e7e7"/><text x="226.7" y="334" font-size="12" fill="#666666" text-anchor="middle">20</text>
+<line x1="278.3" x2="278.3" y1="52" y2="316" stroke="#e7e7e7"/><text x="278.3" y="334" font-size="12" fill="#666666" text-anchor="middle">40</text>
+<line x1="330.0" x2="330.0" y1="52" y2="316" stroke="#e7e7e7"/><text x="330.0" y="334" font-size="12" fill="#666666" text-anchor="middle">60</text>
+<line x1="381.7" x2="381.7" y1="52" y2="316" stroke="#e7e7e7"/><text x="381.7" y="334" font-size="12" fill="#666666" text-anchor="middle">80</text>
+<line x1="433.3" x2="433.3" y1="52" y2="316" stroke="#e7e7e7"/><text x="433.3" y="334" font-size="12" fill="#666666" text-anchor="middle">100</text>
+<line x1="485.0" x2="485.0" y1="52" y2="316" stroke="#e7e7e7"/><text x="485.0" y="334" font-size="12" fill="#666666" text-anchor="middle">120</text>
+<line x1="536.7" x2="536.7" y1="52" y2="316" stroke="#e7e7e7"/><text x="536.7" y="334" font-size="12" fill="#666666" text-anchor="middle">140</text>
+<line x1="588.3" x2="588.3" y1="52" y2="316" stroke="#e7e7e7"/><text x="588.3" y="334" font-size="12" fill="#666666" text-anchor="middle">160</text>
+<line x1="640.0" x2="640.0" y1="52" y2="316" stroke="#e7e7e7"/><text x="640.0" y="334" font-size="12" fill="#666666" text-anchor="middle">180</text>
+<text x="640" y="352" font-size="12" fill="#666666" text-anchor="end">decode, tok/s</text>
+<text x="165" y="78.5" font-size="13.5" fill="#191919" text-anchor="end">Basalt · MTP</text>
+<path d="M175,66.0 H583.4 Q587.4,66.0 587.4,70.0 V78.0 Q587.4,82.0 583.4,82.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="536.9" x2="607.6" y1="74.0" y2="74.0"/><line x1="536.9" x2="536.9" y1="69.0" y2="79.0"/><line x1="607.6" x2="607.6" y1="69.0" y2="79.0"/></g>
+<text x="615.6" y="78.5" font-size="13" fill="#191919">159.6</text>
+<text x="165" y="122.5" font-size="13.5" fill="#191919" text-anchor="end">Strata · MTP</text>
+<path d="M175,110.0 H484.2 Q488.2,110.0 488.2,114.0 V122.0 Q488.2,126.0 484.2,126.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="475.3" x2="503.7" y1="118.0" y2="118.0"/><line x1="475.3" x2="475.3" y1="113.0" y2="123.0"/><line x1="503.7" x2="503.7" y1="113.0" y2="123.0"/></g>
+<text x="511.7" y="122.5" font-size="13" fill="#191919">121.2</text>
+<text x="165" y="166.5" font-size="13.5" fill="#191919" text-anchor="end">Basalt · none</text>
+<path d="M175,154.0 H453.1 Q457.1,154.0 457.1,158.0 V166.0 Q457.1,170.0 453.1,170.0 H175 Z" fill="#f47230"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="446.4" x2="459.0" y1="162.0" y2="162.0"/><line x1="446.4" x2="446.4" y1="157.0" y2="167.0"/><line x1="459.0" x2="459.0" y1="157.0" y2="167.0"/></g>
+<text x="467.0" y="166.5" font-size="13" fill="#191919">109.2</text>
+<text x="165" y="210.5" font-size="13.5" fill="#191919" text-anchor="end">Strata · lookup only</text>
+<path d="M175,198.0 H433.9 Q437.9,198.0 437.9,202.0 V210.0 Q437.9,214.0 433.9,214.0 H175 Z" fill="#f47230"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="400.6" x2="446.7" y1="206.0" y2="206.0"/><line x1="400.6" x2="400.6" y1="201.0" y2="211.0"/><line x1="446.7" x2="446.7" y1="201.0" y2="211.0"/></g>
+<text x="454.7" y="210.5" font-size="13" fill="#191919">101.8</text>
+<text x="165" y="254.5" font-size="13.5" fill="#191919" text-anchor="end">llama.cpp · none</text>
+<path d="M175,242.0 H269.7 Q273.7,242.0 273.7,246.0 V254.0 Q273.7,258.0 269.7,258.0 H175 Z" fill="#f47230"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="271.5" x2="274.5" y1="250.0" y2="250.0"/><line x1="271.5" x2="271.5" y1="245.0" y2="255.0"/><line x1="274.5" x2="274.5" y1="245.0" y2="255.0"/></g>
+<text x="282.5" y="254.5" font-size="13" fill="#191919">38.2</text>
+<text x="165" y="298.5" font-size="13.5" fill="#191919" text-anchor="end">llama.cpp · none, mmap</text>
+<path d="M175,286.0 H268.1 Q272.1,286.0 272.1,290.0 V298.0 Q272.1,302.0 268.1,302.0 H175 Z" fill="#f47230"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="269.7" x2="273.8" y1="294.0" y2="294.0"/><line x1="269.7" x2="269.7" y1="289.0" y2="299.0"/><line x1="273.8" x2="273.8" y1="289.0" y2="299.0"/></g>
+<text x="281.8" y="298.5" font-size="13" fill="#191919">37.6</text>
+</svg>
