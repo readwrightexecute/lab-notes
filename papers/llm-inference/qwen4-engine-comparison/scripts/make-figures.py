@@ -22,16 +22,23 @@ COLOR = {"mtp": "#257de0", "none": "#f47230"}
 INK, INK2, RULE, AXIS = "#191919", "#666666", "#e7e7e7", "#bdbdbd"
 
 
-def series(test, field):
+ROWS_PLEIO = [  # §5: Basalt · MTP, where the n-gram table lives
+    ("Host, RAM (§2)", "basalt-mtp-1gpu", "mtp"),
+    ("Container, RAM", "basalt-mtp-1gpu-pod-ram", "mtp"),
+    ("Container, NVMe", "basalt-mtp-1gpu-pod-direct", "mtp"),
+]
+
+
+def series(test, field, rows=ROWS):
     out = []
-    for label, f, d in ROWS:
+    for label, f, d in rows:
         t = next(x for x in json.loads((HERE / "data" / f"{f}.json").read_text())["tests"] if x["name"] == test)
         vals = sorted(r[field] for r in t["runs"])
         out.append((label, d, vals[len(vals) // 2], vals[0], vals[-1]))
     return out
 
 
-def chart(rows, vmax, step, unit, dp, title, out):
+def chart(rows, vmax, step, unit, dp, title, out, legend=True):
     L, R, top, row_h, bar_h, W = 175, 640, 52, 44, 16, 700
     H = top + len(rows) * row_h + 44
     x = lambda v: L + v / vmax * (R - L)
@@ -41,7 +48,7 @@ def chart(rows, vmax, step, unit, dp, title, out):
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="24" font-size="15" font-weight="600" fill="{INK}">{title}</text>']
     lx = 20
-    for name, key in (("MTP drafting", "mtp"), ("No MTP drafting", "none")):
+    for name, key in (("MTP drafting", "mtp"), ("No MTP drafting", "none")) if legend else ():
         s.append(f'<rect x="{lx}" y="34" width="10" height="10" rx="2" fill="{COLOR[key]}"/>'
                  f'<text x="{lx + 15}" y="43" font-size="12" fill="{INK2}">{name}</text>')
         lx += 130
@@ -72,3 +79,5 @@ chart(series("pp512/tg128 prose", "tg_tps"), 180, 20, "decode, tok/s", 1,
       "Decode throughput: ~750-token prompt, 128 tokens, prose", "fig1-decode.svg")
 chart(series("pp4096/tg128 prose", "pp_tps"), 4500, 500, "prefill, tok/s", 0,
       "Prefill throughput: ~5,640-token prompt", "fig2-prefill.svg")
+chart(series("pp512/tg128 prose", "tg_tps", ROWS_PLEIO), 180, 20, "decode, tok/s", 1,
+      "Basalt · MTP decode by n-gram table placement: test (a)", "fig3-ple-io.svg", legend=False)
