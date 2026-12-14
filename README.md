@@ -17,7 +17,7 @@ Each entry is a folder named for its subject, with a `README.md` and anything it
 ### Papers
 
 - **llm-inference**
-  - [Single-GPU inference of a 35B-A3B hybrid MoE: Strata, Basalt and llama.cpp on identical weights](papers/llm-inference/qwen4-engine-comparison/) (2026-12)
+  - [Single-GPU inference of a 35B-A3B hybrid MoE: Strata, Basalt and llama.cpp on identical weights](papers/llm-inference/qwen4-engine-comparison/) (2026-12; NVMe n-gram addendum 2026-12-14)
 
 ### Games
 

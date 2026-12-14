@@ -1,6 +1,6 @@
 # Single-GPU inference of a 35B-A3B hybrid mixture-of-experts model: Strata, Basalt and llama.cpp compared on identical weights
 
-*Measured 7 December 2026.*
+*Measured 7 December 2026. §5, on reading Basalt's n-gram table from NVMe instead of RAM, added 14 December 2026.*
 
 > **Abstract.** We measure single-stream decode and prefill throughput of three inference engines serving the same 4-bit
 > (Q4_K_M) GGUF of an uncensored Qwen4-35B-A3B fine-tune on one 16 GB consumer GPU at a 262,144-token context. The
@@ -155,12 +155,78 @@ miss. Loading without mmap doubled llama.cpp's prefill and left decode unchanged
   memory-locked (default 8 MiB `ulimit -l`). Both may cost it speed relative to its supported configurations.
 - Five runs per cell; whiskers show min–max, not a confidence interval.
 
+## 5. Addendum: Basalt with the n-gram table read from NVMe
+
+*Measured 11 and 14 December 2026.*
+
+The n-gram embedding table is 14.1 GB of the 36 GB file (§1.1). Basalt keeps it in host RAM by default
+(`--ple-io ram`, used in §2). With `--ple-io direct` it instead reads the rows each token needs from the pack file on
+disk and keeps no copy in RAM. We measured this mode with the same Basalt build, pack, drafter and benchmark as §2
+(Basalt · MTP, test suite of §1.5, 5 runs per test), in two further runs:
+
+- **Container, RAM.** 11 December. Basalt in a container (Kubernetes pod, same GPU, `--ple-io ram`), with
+  `ulimit -l` raised so that the n-gram table could be memory-locked. This removes the mlock limitation noted in §4.
+- **Container, NVMe.** 14 December. The same container, changed only to `--ple-io direct`. The pack sits on the RAID-0
+  NVMe array of Table 1.
+
+Both container runs served other traffic before and after the benchmark, and the second GPU carried unrelated
+workloads, as in §2.
+
+![Figure 3: decode by n-gram table placement](figures/fig3-ple-io.svg)
+
+**Figure 3.** Basalt · MTP decode throughput, test (a), for the three placements. Median of 5 runs; whiskers span min–max.
+
+**Table 6.** Basalt · MTP, by n-gram table placement. Decode in tok/s, median (min–max) of 5 runs. Prefill and TTFT
+are from test (d). RSS is the Basalt process's resident memory at steady state.
+
+| Placement | (a) prose, 128 | (b) code, 128 | (c) prose, 512 | (d) 5.6K prompt, 128 | Prefill (d), tok/s | TTFT (d), s | RSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Host, RAM (§2) | 159.6 (140.1–167.5) | 159.1 (132.8–164.3) | 142.4 (132.8–146.5) | 154.9 (143.3–160.6) | 4,206 | 1.34 | n/m |
+| Container, RAM | 150.5 (146.7–155.7) | 164.0 (136.5–171.0) | 135.9 (130.8–198.4) | 148.6 (144.8–161.5) | 4,210 | 1.34 | 38.1 GB |
+| Container, NVMe | 156.6 (138.7–172.8) | 158.2 (132.8–167.5) | 138.5 (135.6–190.3) | 152.9 (149.7–163.9) | 4,214 | 1.34 | 25.2 GB |
+| NVMe ÷ container RAM | ×1.04 | ×0.96 | ×1.02 | ×1.03 | ×1.00 | | −12.9 GB |
+
+n/m: not measured. The 38.1 GB was measured on the same container just before the switch to `--ple-io direct`.
+
+Over the 20 requests of the NVMe run, the median draft acceptance was 63% (50–97%), with a median of 1.8 tokens kept per
+window. The GPU expert-cache hit rate was 97.7–99.7%, and 0.3–2.8% of routed experts crossed PCIe. These match §2
+(Table 4: 64%, 1.8 tokens; Table 5: 95–99.6%, 0.3–5%). Draft statistics were not kept for the container RAM run.
+
+**A finer A/B.** On this suite the NVMe run differs from the container RAM run by −4% to +4% on decode, in both
+directions and inside the min–max ranges. Prefill differs by 0.1%. So the suite does not resolve a cost. A separate
+A/B on the same container, run on 12 December just before and after the switch, used greedy decoding, 3 repetitions
+and contexts up to 128K tokens. It did resolve one:
+
+**Table 7.** Greedy A/B, `--ple-io ram` → `direct`. Means of 3 repetitions.
+
+| Case | Prefill, tok/s | Decode, tok/s |
+| --- | ---: | ---: |
+| Short prompt, 512 out | 551 → 567 (+2.9%) | 132.8 → 125.4 (−5.5%) |
+| 2K context | 3,561 → 3,369 (−5.4%) | 147.8 → 144.2 (−2.4%) |
+| 16K context | 4,561 → 4,406 (−3.4%) | 146.8 → 141.1 (−3.9%) |
+| 64K context | 4,634 → 4,640 (+0.1%) | 143.1 → 138.2 (−3.4%) |
+| 128K context | 4,586 → 4,594 (+0.2%) | 136.1 → 131.7 (−3.2%) |
+
+The 2K and 16K prefill drops come from the first, cold repetitions; once rows recently read are cached, prefill is
+unchanged.
+
+**Discussion.** Reading the n-gram table from NVMe costs about 3–5% of decode throughput in the greedy A/B. That is
+too small to separate from run-to-run spread in the sampled suite of §1.5. Prefill is unaffected once warm. In
+return, Basalt's resident memory falls by 12.9 GB (38.1 → 25.2 GB), close to the table's 13.1 GB host footprint in
+Table 5. During the greedy A/B the array served on average about 1,600 reads/s and 6.4 MB/s, with peaks of about 57,000
+reads/s. That is a small load for two NVMe drives. On a 64 GB machine that runs other work beside the model, the trade
+favours `--ple-io direct`. The container results are also within the spread of the host run of §2, so on this suite neither
+running in a container nor memory-locking the table changed decode or prefill measurably.
+
+**Limitations.** One run per placement on a server carrying other work. RSS for the host run was not recorded.
+Results depend on fast local NVMe; slower storage was not tested. A cold row cache was seen only in the first repetitions of Table 7.
+
 ## Contents
 
 | Path | What |
 | --- | --- |
 | `data/*.json` | Per-run results for each engine configuration (prompt tokens, TTFT, prefill and decode tok/s) |
-| `figures/` | Figures 1–2 (SVG) |
+| `figures/` | Figures 1–3 (SVG) |
 | `scripts/bench.py` | The benchmark client (OpenAI-compatible streaming endpoint) |
 | `scripts/gguf-mtp-to-basalt.py` | Rebuilds a Basalt `--mtp-source` directory from a qwen4exp GGUF's next-n block |
 | `scripts/basalt-convert-qwen4-mtp.py` | Runs Basalt's converter with the draft-layer widths set to Qwen4-35B-A3B's |

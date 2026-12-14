@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 228" width="700" height="228" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="700" height="228" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" font-weight="600" fill="#191919">Basalt · MTP decode by n-gram table placement: test (a)</text>
+<line x1="175.0" x2="175.0" y1="52" y2="184" stroke="#bdbdbd"/><text x="175.0" y="202" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="226.7" x2="226.7" y1="52" y2="184" stroke="#e7e7e7"/><text x="226.7" y="202" font-size="12" fill="#666666" text-anchor="middle">20</text>
+<line x1="278.3" x2="278.3" y1="52" y2="184" stroke="#e7e7e7"/><text x="278.3" y="202" font-size="12" fill="#666666" text-anchor="middle">40</text>
+<line x1="330.0" x2="330.0" y1="52" y2="184" stroke="#e7e7e7"/><text x="330.0" y="202" font-size="12" fill="#666666" text-anchor="middle">60</text>
+<line x1="381.7" x2="381.7" y1="52" y2="184" stroke="#e7e7e7"/><text x="381.7" y="202" font-size="12" fill="#666666" text-anchor="middle">80</text>
+<line x1="433.3" x2="433.3" y1="52" y2="184" stroke="#e7e7e7"/><text x="433.3" y="202" font-size="12" fill="#666666" text-anchor="middle">100</text>
+<line x1="485.0" x2="485.0" y1="52" y2="184" stroke="#e7e7e7"/><text x="485.0" y="202" font-size="12" fill="#666666" text-anchor="middle">120</text>
+<line x1="536.7" x2="536.7" y1="52" y2="184" stroke="#e7e7e7"/><text x="536.7" y="202" font-size="12" fill="#666666" text-anchor="middle">140</text>
+<line x1="588.3" x2="588.3" y1="52" y2="184" stroke="#e7e7e7"/><text x="588.3" y="202" font-size="12" fill="#666666" text-anchor="middle">160</text>
+<line x1="640.0" x2="640.0" y1="52" y2="184" stroke="#e7e7e7"/><text x="640.0" y="202" font-size="12" fill="#666666" text-anchor="middle">180</text>
+<text x="640" y="220" font-size="12" fill="#666666" text-anchor="end">decode, tok/s</text>
+<text x="165" y="78.5" font-size="13.5" fill="#191919" text-anchor="end">Host, RAM (§2)</text>
+<path d="M175,66.0 H583.4 Q587.4,66.0 587.4,70.0 V78.0 Q587.4,82.0 583.4,82.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="536.9" x2="607.6" y1="74.0" y2="74.0"/><line x1="536.9" x2="536.9" y1="69.0" y2="79.0"/><line x1="607.6" x2="607.6" y1="69.0" y2="79.0"/></g>
+<text x="615.6" y="78.5" font-size="13" fill="#191919">159.6</text>
+<text x="165" y="122.5" font-size="13.5" fill="#191919" text-anchor="end">Container, RAM</text>
+<path d="M175,110.0 H559.9 Q563.9,110.0 563.9,114.0 V122.0 Q563.9,126.0 559.9,126.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="554.1" x2="577.3" y1="118.0" y2="118.0"/><line x1="554.1" x2="554.1" y1="113.0" y2="123.0"/><line x1="577.3" x2="577.3" y1="113.0" y2="123.0"/></g>
+<text x="585.3" y="122.5" font-size="13" fill="#191919">150.5</text>
+<text x="165" y="166.5" font-size="13.5" fill="#191919" text-anchor="end">Container, NVMe</text>
+<path d="M175,154.0 H575.6 Q579.6,154.0 579.6,158.0 V166.0 Q579.6,170.0 575.6,170.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="533.2" x2="621.5" y1="162.0" y2="162.0"/><line x1="533.2" x2="533.2" y1="157.0" y2="167.0"/><line x1="621.5" x2="621.5" y1="157.0" y2="167.0"/></g>
+<text x="629.5" y="166.5" font-size="13" fill="#191919">156.6</text>
+</svg>
