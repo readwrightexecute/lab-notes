@@ -2,7 +2,7 @@
  "id": "2026-12-11-basalt-mtp-1gpu-pod-ram",
  "label": "Basalt 94498041, MTP, 1 GPU, 262K, in a container, --ple-io ram (n-gram table memory-locked)",
  "date": "2026-12-11",
- "url": "http://192.168.0.141:30081/v1/chat/completions",
+ "url": "http://<lan-host>:30081/v1/chat/completions",
  "runs_per_test": 5,
  "meta": {
   "engine": "basalt-94498041",
