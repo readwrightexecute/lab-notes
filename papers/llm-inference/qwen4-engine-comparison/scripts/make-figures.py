@@ -8,6 +8,7 @@ usage: python3 scripts/make-figures.py      (from the entry directory)
 """
 import json
 from pathlib import Path
+from statistics import median
 
 HERE = Path(__file__).resolve().parent.parent
 ROWS = [  # (label, data file, drafting)
@@ -81,3 +82,16 @@ chart(series("pp4096/tg128 prose", "pp_tps"), 4500, 500, "prefill, tok/s", 0,
       "Prefill throughput: ~5,640-token prompt", "fig2-prefill.svg")
 chart(series("pp512/tg128 prose", "tg_tps", ROWS_PLEIO), 180, 20, "decode, tok/s", 1,
       "Basalt · MTP decode by n-gram table placement: test (a)", "fig3-ple-io.svg", legend=False)
+
+
+def series_ram(test, field):  # §6: median of the pass medians, whiskers = lowest and highest pass
+    out = []
+    for label, f in (("No cap", "uncapped"), ("10 GiB", "10gib"), ("8 GiB", "8gib"), ("4 GiB", "4gib")):
+        d = json.loads((HERE / "data" / f"basalt-mtp-1gpu-expert-ram-{f}.json").read_text())
+        m = sorted(median(r[field] for r in p["runs"] if r["test"] == test) for p in d["passes"])
+        out.append((label, "mtp", median(m), m[0], m[-1]))
+    return out
+
+
+chart(series_ram("65K", "pp_tps"), 5000, 1000, "prefill, tok/s", 0,
+      "Basalt · MTP prefill by expert RAM cap: ~65K-token prompt", "fig4-expert-ram.svg", legend=False)

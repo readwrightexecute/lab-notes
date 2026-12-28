@@ -1,6 +1,7 @@
 # Single-GPU inference of a 35B-A3B hybrid mixture-of-experts model: Strata, Basalt and llama.cpp compared on identical weights
 
-*Measured 7 December 2026. §5, on reading Basalt's n-gram table from NVMe instead of RAM, added 14 December 2026.*
+*Measured 7 December 2026. §5, on reading Basalt's n-gram table from NVMe instead of RAM, added 14 December 2026.
+§6, on capping the expert copy in RAM, added 28 December 2026.*
 
 > **Abstract.** We measure single-stream decode and prefill throughput of three inference engines serving the same 4-bit
 > (Q4_K_M) GGUF of an uncensored Qwen4-35B-A3B fine-tune on one 16 GB consumer GPU at a 262,144-token context. The
@@ -221,13 +222,83 @@ running in a container nor memory-locking the table changed decode or prefill me
 **Limitations.** One run per placement on a server carrying other work. RSS for the host run was not recorded.
 Results depend on fast local NVMe; slower storage was not tested. A cold row cache was seen only in the first repetitions of Table 7.
 
+## 6. Addendum: capping the expert copy in host RAM
+
+*Measured 28 December 2026.*
+
+With the n-gram table on NVMe (§5), the largest remaining use of host RAM is Basalt's copy of the routed experts. By
+default it keeps every expert in RAM (19.7 GB by its startup log), including those also cached in VRAM.
+`--resident-budget-gib N` limits that copy to N GiB, hottest experts first. Experts outside the copy are read from the
+pack file, here on the RAID-0 NVMe array of Table 1. About 6.4 GiB of experts do not fit in VRAM at load, so caps of 8 and
+10 GiB still hold all of those. A 4 GiB cap does not: the engine reported 1,222 experts (2.2 GiB) on the SSD only.
+
+**Method.** Same build, pack, container and GPU as the NVMe run of §5 (`--ple-io direct`, MTP), changing only the cap. A
+separate client ([`scripts/bench-expert-ram.py`](scripts/bench-expert-ram.py)) used greedy decoding with thinking off
+and 500 tokens out. One pass is 8 short prompts, then 3 prompts of ~9K tokens, 2 of ~65K and 1 of ~160K, each followed
+by a second turn that hits the prompt cache. Prefill and decode are defined as in §1.5. We take the median within each
+pass and report the median (min–max) over passes.
+
+**Table 8.** Basalt · MTP by expert RAM cap. Decode and prefill in tok/s, TTFT in s.
+
+| | No cap (3 passes) | 10 GiB (5) | 8 GiB (3) | 4 GiB (2) |
+| --- | ---: | ---: | ---: | ---: |
+| Decode, short prompt | 138.4 (133.0–140.6) | 135.5 (134.1–141.5) | 134.4 (132.0–135.4) | 117.7 (114.8–120.6) |
+| Decode, 9K | 147.6 (144.3–147.8) | 146.1 (144.5–150.9) | 147.0 (143.7–147.1) | 144.1 (141.1–147.1) |
+| Decode, 9K follow-up | 145.2 (144.4–147.2) | 146.0 (145.6–149.1) | 143.0 (139.0–144.9) | 136.8 (133.8–139.7) |
+| Decode, 65K | 134.8 (132.6–140.4) | 139.2 (135.9–142.4) | 140.2 (135.9–142.8) | 133.5 (132.2–134.8) |
+| Decode, 65K follow-up | 132.8 (132.7–135.8) | 138.4 (129.2–140.8) | 129.2 (129.0–131.2) | 128.2 (126.0–130.4) |
+| Decode, 160K | 122.0 (119.3–126.6) | 119.5 (115.8–125.4) | 113.6 (110.9–118.4) | 116.2 (116.1–116.2) |
+| Decode, 160K follow-up | 129.6 (121.3–131.1) | 126.9 (125.6–136.6) | 117.9 (114.5–124.7) | 121.3 (117.4–125.2) |
+| **Decode, all requests ÷ no cap** | ×1.00 (0.99–1.01) | ×1.01 (0.98–1.04) | ×0.98 (0.98–0.99) | ×0.92 (0.91–0.93) |
+| Prefill, 9K | 4,243 (4,224–4,254) | 4,201 (4,040–4,400) | 2,681 (2,377–2,918) | 2,695 (2,609–2,781) |
+| Prefill, 65K | 4,640 (4,640–4,650) | 4,150 (3,858–4,192) | 4,083 (4,069–4,092) | 4,034 (4,003–4,065) |
+| Prefill, 160K | 4,579 (4,577–4,582) | 4,300 (4,288–4,317) | 4,263 (4,261–4,293) | 4,252 (4,249–4,255) |
+| TTFT, 9K | 2.01 | 2.01 | 3.44 | 3.62 |
+| TTFT, 65K | 14.09 | 15.78 | 16.02 | 16.22 |
+| TTFT, 160K | 35.03 | 37.30 | 37.63 | 37.73 |
+
+The "all requests" row is the mean over passes of the geometric-mean decode ratio, request by request, against the
+uncapped passes; its range is over passes.
+
+![Figure 4: prefill by expert RAM cap](figures/fig4-expert-ram.svg)
+
+**Figure 4.** Basalt · MTP prefill of a ~65K-token prompt by expert RAM cap. Median over passes; whiskers span the lowest
+and highest pass.
+
+**Table 9.** Host memory, GiB. Range over passes. "Available" is the whole server's `MemAvailable`, so it also moves with
+other work on the machine.
+
+| | No cap | 10 GiB | 8 GiB | 4 GiB |
+| --- | ---: | ---: | ---: | ---: |
+| Basalt RSS after a fresh load | 22.7 | 13.5 | 11.5 | 8.2 |
+| Available after the pass | 4.1–6.0 | 13.9–15.4 | 15.6–17.0 | 20.2–20.3 |
+
+RSS under a cap climbs back to 21–24 GiB during a pass, but that growth is file-backed pages of the pack, which the
+kernel can reclaim. Available memory is therefore the fairer measure.
+
+**Discussion.** A 10 GiB cap leaves about 9 GiB more RAM available and has no decode cost that these passes can resolve. The
+cost is in prefill: 11% slower at 65K and 6% at 160K, with no overlap between the passes, which adds 1.7 s and 2.3 s to the
+first token. At 9K we see no difference. Follow-up turns that hit the prompt cache start in under 0.2 s at every cap.
+
+Going to 8 GiB frees about 2 GiB more but cuts 9K prefill by 37% (first token 2.0 → 3.4 s) and costs about 2% of
+decode. At 4 GiB, where some experts are only on the SSD, decode falls 8% overall and 15% on short prompts. On this machine
+10 GiB is the best of the three caps if RAM is needed for other work. If it is not, the default is faster on long prompts.
+
+**Limitations.** Between 2 and 5 passes per setting, on a server carrying other work, with only one 160K prompt per
+pass. The settings were not evenly interleaved, and the passes come from three runs on the same morning. During the first
+run about 1.4 GB of unrelated services was stopped, which slightly inflates that run's difference in available memory. One
+10 GiB pass reused an engine that was already warm; its RSS at the start is left out of Table 9. Two further passes, one at
+4 GiB and one at 8 GiB, were discarded because other clients' requests were mixed in. We did not measure why prefill slows
+at caps that still hold every expert missing from VRAM.
+
 ## Contents
 
 | Path | What |
 | --- | --- |
 | `data/*.json` | Per-run results for each engine configuration (prompt tokens, TTFT, prefill and decode tok/s) |
-| `figures/` | Figures 1–3 (SVG) |
+| `figures/` | Figures 1–4 (SVG) |
 | `scripts/bench.py` | The benchmark client (OpenAI-compatible streaming endpoint) |
+| `scripts/bench-expert-ram.py` | The benchmark client for §6 (greedy, contexts up to ~160K) |
 | `scripts/gguf-mtp-to-basalt.py` | Rebuilds a Basalt `--mtp-source` directory from a qwen4exp GGUF's next-n block |
 | `scripts/basalt-convert-qwen4-mtp.py` | Runs Basalt's converter with the draft-layer widths set to Qwen4-35B-A3B's |
 | `scripts/make-figures.py` | Draws the figures from `data/` |
