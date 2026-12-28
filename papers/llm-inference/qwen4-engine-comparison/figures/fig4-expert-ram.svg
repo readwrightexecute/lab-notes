@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 272" width="700" height="272" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="700" height="272" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" font-weight="600" fill="#191919">Basalt · MTP prefill by expert RAM cap: ~65K-token prompt</text>
+<line x1="175.0" x2="175.0" y1="52" y2="228" stroke="#bdbdbd"/><text x="175.0" y="246" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="268.0" x2="268.0" y1="52" y2="228" stroke="#e7e7e7"/><text x="268.0" y="246" font-size="12" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="361.0" x2="361.0" y1="52" y2="228" stroke="#e7e7e7"/><text x="361.0" y="246" font-size="12" fill="#666666" text-anchor="middle">2,000</text>
+<line x1="454.0" x2="454.0" y1="52" y2="228" stroke="#e7e7e7"/><text x="454.0" y="246" font-size="12" fill="#666666" text-anchor="middle">3,000</text>
+<line x1="547.0" x2="547.0" y1="52" y2="228" stroke="#e7e7e7"/><text x="547.0" y="246" font-size="12" fill="#666666" text-anchor="middle">4,000</text>
+<line x1="640.0" x2="640.0" y1="52" y2="228" stroke="#e7e7e7"/><text x="640.0" y="246" font-size="12" fill="#666666" text-anchor="middle">5,000</text>
+<text x="640" y="264" font-size="12" fill="#666666" text-anchor="end">prefill, tok/s</text>
+<text x="165" y="78.5" font-size="13.5" fill="#191919" text-anchor="end">No cap</text>
+<path d="M175,66.0 H602.6 Q606.6,66.0 606.6,70.0 V78.0 Q606.6,82.0 602.6,82.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="606.5" x2="607.5" y1="74.0" y2="74.0"/><line x1="606.5" x2="606.5" y1="69.0" y2="79.0"/><line x1="607.5" x2="607.5" y1="69.0" y2="79.0"/></g>
+<text x="615.5" y="78.5" font-size="13" fill="#191919">4,640</text>
+<text x="165" y="122.5" font-size="13.5" fill="#191919" text-anchor="end">10 GiB</text>
+<path d="M175,110.0 H557.0 Q561.0,110.0 561.0,114.0 V122.0 Q561.0,126.0 557.0,126.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="533.8" x2="564.8" y1="118.0" y2="118.0"/><line x1="533.8" x2="533.8" y1="113.0" y2="123.0"/><line x1="564.8" x2="564.8" y1="113.0" y2="123.0"/></g>
+<text x="572.8" y="122.5" font-size="13" fill="#191919">4,150</text>
+<text x="165" y="166.5" font-size="13.5" fill="#191919" text-anchor="end">8 GiB</text>
+<path d="M175,154.0 H550.7 Q554.7,154.0 554.7,158.0 V166.0 Q554.7,170.0 550.7,170.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="553.4" x2="555.5" y1="162.0" y2="162.0"/><line x1="553.4" x2="553.4" y1="157.0" y2="167.0"/><line x1="555.5" x2="555.5" y1="157.0" y2="167.0"/></g>
+<text x="563.5" y="166.5" font-size="13" fill="#191919">4,083</text>
+<text x="165" y="210.5" font-size="13.5" fill="#191919" text-anchor="end">4 GiB</text>
+<path d="M175,198.0 H546.2 Q550.2,198.0 550.2,202.0 V210.0 Q550.2,214.0 546.2,214.0 H175 Z" fill="#257de0"/>
+<g stroke="#191919" stroke-width="1.5" opacity=".75"><line x1="547.3" x2="553.0" y1="206.0" y2="206.0"/><line x1="547.3" x2="547.3" y1="201.0" y2="211.0"/><line x1="553.0" x2="553.0" y1="201.0" y2="211.0"/></g>
+<text x="561.0" y="210.5" font-size="13" fill="#191919">4,034</text>
+</svg>
